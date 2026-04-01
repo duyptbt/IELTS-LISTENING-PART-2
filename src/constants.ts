@@ -102,7 +102,7 @@ Jack: Now, as well as courses for individuals, City Cyclists provides a number o
       id: 20,
       type: 'note-completion',
       text: "Usual length of course: (except complete beginners)",
-      correctAnswer: "3 hours",
+      correctAnswer: ["3 hours", "three hours"],
       explanation: "Jack mentions that for most people, a course of road training usually takes 3 hours."
     }
   ]

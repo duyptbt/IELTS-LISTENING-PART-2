@@ -34,7 +34,9 @@ export default function App() {
           score++;
         }
       } else {
-        if (String(userAns).toLowerCase().trim() === String(q.correctAnswer).toLowerCase().trim()) {
+        const correct = Array.isArray(q.correctAnswer) ? q.correctAnswer : [q.correctAnswer];
+        const user = String(userAns).toLowerCase().trim();
+        if (correct.some(v => String(v).toLowerCase().trim() === user)) {
           score++;
         }
       }
@@ -291,7 +293,9 @@ export default function App() {
                         const user = userAns as string[] || [];
                         isCorrect = correct.length === user.length && correct.every(v => user.includes(v));
                       } else {
-                        isCorrect = String(userAns).toLowerCase().trim() === String(q.correctAnswer).toLowerCase().trim();
+                        const correct = Array.isArray(q.correctAnswer) ? q.correctAnswer : [q.correctAnswer];
+                        const user = String(userAns).toLowerCase().trim();
+                        isCorrect = correct.some(v => String(v).toLowerCase().trim() === user);
                       }
 
                       return (
@@ -304,7 +308,11 @@ export default function App() {
                                 <p className="font-bold text-orange-600">
                                   {specialIds.includes(q.id) 
                                     ? `Any of: ${(q.correctAnswer as string[]).join(', ')}`
-                                    : Array.isArray(q.correctAnswer) ? q.correctAnswer.join(', ') : q.correctAnswer}
+                                    : Array.isArray(q.correctAnswer) 
+                                      ? q.correctAnswer.length > 1 
+                                        ? `Either: ${q.correctAnswer.join(' or ')}` 
+                                        : q.correctAnswer[0]
+                                      : q.correctAnswer}
                                 </p>
                               </div>
                             </div>
